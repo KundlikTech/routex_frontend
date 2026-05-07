@@ -58,10 +58,16 @@
             <!-- Main Scroll Area -->
             <main class="flex-1 overflow-y-auto p-4 lg:p-6">
                 <div class="space-y-6">
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                        <div>
-                            <h1 class="text-2xl font-bold tracking-tight">Approval Queue</h1>
-                            <p class="text-sm text-muted-foreground">Review claims awaiting your decision.</p>
+                    <div class="flex flex-col gap-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h1 class="text-2xl font-bold tracking-tight">Approval Queue</h1>
+                                <p class="text-sm text-muted-foreground">Review claims awaiting your decision.</p>
+                            </div>
+                        </div>
+                        <div class="relative max-w-md">
+                            <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                            <input type="text" id="queue-search" placeholder="Search claims..." class="flex h-10 w-full rounded-md border border-input bg-background pl-9 pr-4 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
                         </div>
                     </div>
 
@@ -73,6 +79,7 @@
                                         <tr class="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
                                             <th class="h-12 px-4 text-left align-middle font-medium text-muted-foreground">ID</th>
                                             <th class="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Employee</th>
+                                            <th class="h-12 px-4 text-left align-middle font-medium text-muted-foreground">SWON</th>
                                             <th class="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Date</th>
                                             <th class="h-12 px-4 text-right align-middle font-medium text-muted-foreground">Amount</th>
                                             <th class="h-12 px-4 text-left align-middle font-medium text-muted-foreground">SLA Deadline</th>

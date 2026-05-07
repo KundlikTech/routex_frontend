@@ -144,6 +144,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x mr-1"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                     Reject
                 </button>
+                <button type="button" id="btn-revert" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-corner-up-left mr-1"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+                    Revert to Employee
+                </button>
                 <button type="button" id="btn-approve" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check mr-1"><path d="M20 6 9 17l-5-5"/></svg>
                     Approve
@@ -153,6 +157,17 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('btn-approve').addEventListener('click', () => {
                 const comment = document.getElementById('comment-text').value;
                 window.Store.decideClaim(claim.id, 'approve', comment);
+                document.getElementById('comment-text').value = '';
+                renderClaim();
+            });
+
+            document.getElementById('btn-revert').addEventListener('click', () => {
+                const comment = document.getElementById('comment-text').value;
+                if (!comment.trim()) {
+                    alert("Please provide a reason for reverting.");
+                    return;
+                }
+                window.Store.decideClaim(claim.id, 'revert', comment);
                 document.getElementById('comment-text').value = '';
                 renderClaim();
             });

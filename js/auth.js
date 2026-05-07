@@ -44,9 +44,60 @@ window.Auth = {
 
 document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
     
+    if (registerForm) {
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const empId = document.getElementById('empId').value.trim();
+            const department = document.getElementById('department').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match.');
+                return;
+            }
+            
+            const submitBtn = registerForm.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.innerHTML = 'Registering...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                const user = {
+                    id: `u${Date.now()}`,
+                    name,
+                    email,
+                    empId,
+                    department,
+                    role: 'employee',
+                    status: 'active',
+                    password
+                };
+                upsertUser(user);
+                
+                window.location.href = `login.html?email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`;
+            }, 800);
+        });
+    }
+
     // If we're on the login page
     if (loginForm) {
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('email')) {
+            document.getElementById('email').value = urlParams.get('email');
+        }
+        if (urlParams.has('password')) {
+            document.getElementById('password').value = urlParams.get('password');
+            setTimeout(() => {
+                const submitBtn = loginForm.querySelector('button[type="submit"]');
+                if (submitBtn) submitBtn.click();
+            }, 100);
+        }
+
         loginForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const emailInput = document.getElementById('email').value.trim();

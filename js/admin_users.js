@@ -16,23 +16,109 @@ document.addEventListener('DOMContentLoaded', () => {
     const fPwLabel = document.getElementById('f-pw-label');
     const modalTitle = document.getElementById('modal-title');
 
+    let currentSearch = '';
+    let currentRoleFilter = 'all';
+    let currentDeptFilter = 'all';
+
+    const searchInput = document.getElementById('users-search');
+    const roleFilterEl = document.getElementById('role-filter');
+    const deptFilterEl = document.getElementById('dept-filter');
+    const roleBadgesEl = document.getElementById('role-badges');
+    const showingTextEl = document.getElementById('showing-text');
+
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value.toLowerCase();
+            renderUsers();
+        });
+    }
+
+    if (roleFilterEl) {
+        roleFilterEl.addEventListener('change', (e) => {
+            currentRoleFilter = e.target.value;
+            renderUsers();
+        });
+    }
+
+    if (deptFilterEl) {
+        deptFilterEl.addEventListener('change', (e) => {
+            currentDeptFilter = e.target.value;
+            renderUsers();
+        });
+    }
+
     function renderUsers() {
-        const users = window.Auth.listUsers();
+        const allUsers = window.Auth.listUsers();
+        
+        const departments = [...new Set(allUsers.map(u => u.department).filter(Boolean))].sort();
+        if (deptFilterEl && deptFilterEl.options.length - 1 !== departments.length) {
+            const currentVal = deptFilterEl.value;
+            deptFilterEl.innerHTML = '<option value="all">All departments</option>' + 
+                departments.map(d => `<option value="${d}">${d}</option>`).join('');
+            deptFilterEl.value = departments.includes(currentVal) ? currentVal : 'all';
+            if (!departments.includes(currentVal)) currentDeptFilter = 'all';
+        }
+
+        let filtered = allUsers;
+
+        if (currentRoleFilter !== 'all') {
+            filtered = filtered.filter(u => u.role === currentRoleFilter);
+        }
+
+        if (currentDeptFilter !== 'all') {
+            filtered = filtered.filter(u => u.department === currentDeptFilter);
+        }
+
+        if (currentSearch) {
+            filtered = filtered.filter(u => 
+                u.name.toLowerCase().includes(currentSearch) ||
+                u.email.toLowerCase().includes(currentSearch) ||
+                u.empId.toLowerCase().includes(currentSearch) ||
+                (u.department && u.department.toLowerCase().includes(currentSearch))
+            );
+        }
         
         const ROLES = {
             "employee": "Employee",
             "supervisor": "Supervisor",
             "mac_approver": "MAC Approver",
-            "finance_approver": "Finance",
+            "finance_approver": "Finance Approver",
             "admin": "Admin"
         };
 
-        if (users.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="6" class="text-center py-10 text-muted-foreground">No users found.</td></tr>`;
+        if (roleBadgesEl) {
+            const roleCounts = { all: allUsers.length };
+            Object.keys(ROLES).forEach(r => {
+                roleCounts[r] = allUsers.filter(u => u.role === r).length;
+            });
+
+            const renderBadge = (key, label) => `
+                <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 cursor-pointer select-none ${currentRoleFilter === key ? 'border-transparent bg-primary text-primary-foreground hover:bg-primary/80' : 'border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80'}" data-role="${key}">
+                    ${label} (${roleCounts[key] || 0})
+                </div>
+            `;
+
+            roleBadgesEl.innerHTML = renderBadge('all', 'All') + Object.keys(ROLES).map(r => renderBadge(r, ROLES[r])).join('');
+            
+            roleBadgesEl.querySelectorAll('div[data-role]').forEach(b => {
+                b.addEventListener('click', (e) => {
+                    currentRoleFilter = e.target.getAttribute('data-role');
+                    if (roleFilterEl) roleFilterEl.value = currentRoleFilter;
+                    renderUsers();
+                });
+            });
+        }
+
+        if (showingTextEl) {
+            showingTextEl.textContent = `Showing ${filtered.length} of ${allUsers.length} users`;
+        }
+
+        if (filtered.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" class="text-center py-10 text-muted-foreground">No users match your filters.</td></tr>`;
             return;
         }
 
-        tbody.innerHTML = users.map(u => `
+        tbody.innerHTML = filtered.map(u => `
             <tr class="border-b transition-colors hover:bg-muted/50">
                 <td class="p-4 align-middle font-medium">${u.name}</td>
                 <td class="p-4 align-middle">${u.email}</td>

@@ -176,7 +176,7 @@ function decideClaim(id, decision, comment) {
         at: new Date().toISOString(),
         by: session.user.name,
         role: session.user.role,
-        action: decision === "approve" ? "Approved" : "Rejected",
+        action: decision === "approve" ? "Approved" : decision === "reject" ? "Rejected" : "Reverted",
         comment,
     };
     
@@ -184,6 +184,8 @@ function decideClaim(id, decision, comment) {
     
     if (decision === "reject") {
         c.status = "Rejected";
+    } else if (decision === "revert") {
+        c.status = "Draft";
     } else {
         c.status = nextStage(c.status);
         const stageRule = getSlaRules().find((s) => s.stage === c.status);
