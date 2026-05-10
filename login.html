@@ -7,6 +7,17 @@
     <!-- Tailwind CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="js/tailwind-config.js"></script>
+    
+    <!-- EmailJS CDN -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+       (function(){
+          emailjs.init({
+            publicKey: "cSbNl6cTQIWqxiG42",
+          });
+       })();
+    </script>
+
     <!-- Custom CSS for variables -->
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -19,7 +30,7 @@
                 <div class="h-10 w-10 rounded-md bg-primary-foreground/15 grid place-items-center backdrop-blur">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-route"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
                 </div>
-                <div>
+                <div> 
                     <div class="text-lg font-bold tracking-tight">RouteX</div>
                     <div class="text-xs opacity-80">TCS SGB Travel</div>
                 </div>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Verification - RouteX Claim Hub</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <!-- Custom CSS for variables -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-background text-foreground antialiased min-h-screen">
+    <div class="min-h-screen grid lg:grid-cols-2 bg-gradient-surface">
+        
+        <!-- Left Banner (Hidden on Mobile) -->
+        <div class="hidden lg:flex flex-col justify-between p-10 bg-gradient-primary text-primary-foreground relative overflow-hidden">
+            <div class="flex items-center gap-2">
+                <div class="h-10 w-10 rounded-md bg-primary-foreground/15 grid place-items-center backdrop-blur">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-route"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+                </div>
+                <div> 
+                    <div class="text-lg font-bold tracking-tight">RouteX</div>
+                    <div class="text-xs opacity-80">TCS SGB Travel</div>
+                </div>
+            </div>
+            
+            <div class="space-y-4 relative z-10">
+                <h1 class="text-4xl font-bold leading-tight max-w-md">Verify Your Identity.</h1>
+                <p class="opacity-90 max-w-md">
+                    We've sent a one-time password to your registered email address to ensure your account's security.
+                </p>
+            </div>
+            
+            <div class="text-xs opacity-70">© 2026 Tata Consultancy Services</div>
+            <div class="absolute -right-32 -bottom-32 h-96 w-96 rounded-full bg-primary-foreground/10 blur-3xl"></div>
+        </div>
+
+        <!-- Right Form Panel -->
+        <div class="flex items-center justify-center p-6">
+            <div class="w-full max-w-md rounded-xl border bg-card text-card-foreground shadow-elevated">
+                <div class="flex flex-col space-y-1.5 p-6">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-2xl font-semibold leading-none tracking-tight">Enter OTP</h3>
+                        <!-- Theme Toggle Button -->
+                        <button id="theme-toggle" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-accent hover:text-accent-foreground h-10 w-10" aria-label="Toggle theme">
+                            <!-- Icon is injected by app.js -->
+                        </button>
+                    </div>
+                    <p class="text-sm text-muted-foreground">Please check your email for the OTP.</p>
+                </div>
+                
+                <div class="p-6 pt-0">
+                    <form id="otp-form" class="space-y-4">
+                        <div class="space-y-2">
+                            <label for="otp" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">One-Time Password</label>
+                            <input id="otp" type="text" autocomplete="off" required placeholder="123456" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
+                        </div>
+                        <button type="submit" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 w-full">
+                            Verify & Continue
+                        </button>
+                    </form>
+
+                    <div class="mt-6 text-center text-sm text-muted-foreground">
+                        Didn't receive code? 
+                        <a href="login.html" class="text-primary font-medium hover:underline">Back to login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
