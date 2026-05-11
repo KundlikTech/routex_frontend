@@ -125,3 +125,61 @@ body {
 
 /* Timeline fix from claim_detail */
 .timeline-item:last-child .timeline-line { display: none; }
+
+/* ── Collapsible Card Sections ─────────────────────────────── */
+.collapsible-content {
+  overflow: hidden;
+  transition: max-height 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.collapsible-content.collapsed {
+  max-height: 0 !important;
+  overflow: hidden;
+}
+
+.collapsible-chevron {
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.collapsible-toggle:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: -2px;
+  border-radius: var(--radius);
+}
+
+/* ── Responsive Action Buttons ─────────────────────────────── */
+#action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+@media (max-width: 640px) {
+  #action-buttons {
+    justify-content: stretch;
+  }
+  #action-buttons > button {
+    flex: 1 1 calc(50% - 0.25rem);
+    min-width: 0;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* ── Modal Animations ──────────────────────────────────────── */
+.animate-in {
+  animation: animateIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes animateIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

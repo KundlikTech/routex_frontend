@@ -137,28 +137,86 @@ document.addEventListener('DOMContentLoaded', () => {
         // Actions
         const canDecide = STAGE_ROLE[claim.status] === session.user.role;
         const isSupervisorStage = claim.status === "Supervisor Review" && session.user.role === "supervisor";
+        const isMacStage = claim.status === "MAC Review" && session.user.role === "mac_approver";
         const actionsContainer = document.getElementById('action-buttons');
 
         if (canDecide) {
-            // Build the transfer button HTML (only for supervisor stage)
+            // Build the transfer button HTML (for supervisor stage)
+            // const transferBtnHtml = isSupervisorStage ? `
+            //     <button type="button" id="btn-transfer" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-warning bg-warning/10 text-warning-foreground hover:bg-warning/20 h-10 px-3 sm:px-4 py-2">
+            //         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right-left mr-1.5"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+            //         <span class="hidden sm:inline">Transfer to Supervisor</span>
+            //         <span class="sm:hidden">Transfer</span>
+            //     </button>
+            // ` : '';
+
+            // changes here 
             const transferBtnHtml = isSupervisorStage ? `
-                <button type="button" id="btn-transfer" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-warning bg-warning/10 text-warning-foreground hover:bg-warning/20 h-10 px-4 py-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right-left mr-1.5"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
-                    Transfer to Supervisor
-                </button>
-            ` : '';
+    <button 
+        type="button" 
+        id="btn-transfer" 
+        class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background text-foreground hover:bg-accent hover:text-accent-foreground h-10 px-3 sm:px-4 py-2"
+    >
+        <svg xmlns="http://www.w3.org/2000/svg" 
+            width="16" 
+            height="16" 
+            viewBox="0 0 24 24" 
+            fill="none" 
+            stroke="currentColor" 
+            stroke-width="2" 
+            stroke-linecap="round" 
+            stroke-linejoin="round" 
+            class="lucide lucide-arrow-right-left mr-1.5">
+            <path d="m16 3 4 4-4 4"/>
+            <path d="M20 7H4"/>
+            <path d="m8 21-4-4 4-4"/>
+            <path d="M4 17h16"/>
+        </svg>
+        <span class="hidden sm:inline">Transfer to Supervisor</span>
+        <span class="sm:hidden">Transfer</span>
+    </button>
+` : '';
+
+            // Build the MAC transfer button HTML (for MAC stage)
+            const macTransferBtnHtml = isMacStage ? `
+    <button 
+        type="button" 
+        id="btn-mac-transfer" 
+        class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background text-foreground hover:bg-accent hover:text-accent-foreground h-10 px-3 sm:px-4 py-2"
+    >
+        <svg xmlns="http://www.w3.org/2000/svg" 
+            width="16" 
+            height="16" 
+            viewBox="0 0 24 24" 
+            fill="none" 
+            stroke="currentColor" 
+            stroke-width="2" 
+            stroke-linecap="round" 
+            stroke-linejoin="round" 
+            class="lucide lucide-arrow-right-left mr-1.5">
+            <path d="m16 3 4 4-4 4"/>
+            <path d="M20 7H4"/>
+            <path d="m8 21-4-4 4-4"/>
+            <path d="M4 17h16"/>
+        </svg>
+        <span class="hidden sm:inline">Transfer to MAC Approver</span>
+        <span class="sm:hidden">Transfer</span>
+    </button>
+` : '';
 
             actionsContainer.innerHTML = `
-                <button type="button" id="btn-reject" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2">
+                <button type="button" id="btn-reject" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-3 sm:px-4 py-2">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x mr-1"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                     Reject
                 </button>
-                <button type="button" id="btn-revert" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2">
+                <button type="button" id="btn-revert" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-3 sm:px-4 py-2">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-corner-up-left mr-1"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
-                    Revert to Employee
+                    <span class="hidden sm:inline">Revert to Employee</span>
+                    <span class="sm:hidden">Revert</span>
                 </button>
                 ${transferBtnHtml}
-                <button type="button" id="btn-approve" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2">
+                ${macTransferBtnHtml}
+                <button type="button" id="btn-approve" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-3 sm:px-4 py-2">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check mr-1"><path d="M20 6 9 17l-5-5"/></svg>
                     Approve
                 </button>
@@ -200,6 +258,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     openTransferModal(claim.id);
                 });
             }
+
+            // MAC Transfer button logic (only when at MAC Review stage)
+            const macTransferBtn = document.getElementById('btn-mac-transfer');
+            if (macTransferBtn) {
+                macTransferBtn.addEventListener('click', () => {
+                    openMacTransferModal(claim.id);
+                });
+            }
         } else {
             actionsContainer.innerHTML = `
                 <button type="button" id="btn-comment" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2">
@@ -219,7 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderClaim();
 
-    // ── Transfer Modal Logic ──────────────────────────────────
+    // ── Supervisor Transfer Modal Logic ──────────────────────────────────
     let currentTransferClaimId = null;
 
     function openTransferModal(claimId) {
@@ -265,9 +331,94 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            window.Store.transferClaim(currentTransferClaimId, targetId);
+            window.Store.transferClaim(currentTransferClaimId, targetId, 'supervisor');
             closeTransferModal();
             renderClaim();
         });
     }
+
+    // ── MAC Transfer Modal Logic ──────────────────────────────────
+    let currentMacTransferClaimId = null;
+
+    function openMacTransferModal(claimId) {
+        currentMacTransferClaimId = claimId;
+        const modal = document.getElementById('mac-transfer-modal');
+        const select = document.getElementById('mac-transfer-select');
+        const commentField = document.getElementById('mac-transfer-comment');
+
+        // Populate dropdown with MAC approvers (excluding current user)
+        const macApprovers = window.Store.listMacApprovers().filter(m => m.id !== session.user.id);
+
+        select.innerHTML = `<option value="">— Choose MAC approver —</option>` +
+            macApprovers.map(m => `<option value="${m.id}">${m.name} (${m.department})</option>`).join('');
+
+        commentField.value = '';
+        modal.classList.remove('hidden');
+    }
+
+    function closeMacTransferModal() {
+        const modal = document.getElementById('mac-transfer-modal');
+        modal.classList.add('hidden');
+        currentMacTransferClaimId = null;
+    }
+
+    // MAC Modal event listeners
+    const macTransferCancelBtn = document.getElementById('mac-transfer-cancel');
+    const macTransferConfirmBtn = document.getElementById('mac-transfer-confirm');
+    const macTransferBackdrop = document.getElementById('mac-transfer-modal-backdrop');
+
+    if (macTransferCancelBtn) {
+        macTransferCancelBtn.addEventListener('click', closeMacTransferModal);
+    }
+    if (macTransferBackdrop) {
+        macTransferBackdrop.addEventListener('click', closeMacTransferModal);
+    }
+    if (macTransferConfirmBtn) {
+        macTransferConfirmBtn.addEventListener('click', () => {
+            const select = document.getElementById('mac-transfer-select');
+            const targetId = select.value;
+
+            if (!targetId) {
+                alert('Please select a MAC approver to transfer to.');
+                return;
+            }
+
+            window.Store.transferClaim(currentMacTransferClaimId, targetId, 'mac_approver');
+            closeMacTransferModal();
+            renderClaim();
+        });
+    }
+
+    // ── Collapsible Sections ──────────────────────────────────
+    function initCollapsibleSections() {
+        const toggles = document.querySelectorAll('.collapsible-toggle');
+        toggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const card = toggle.closest('.collapsible-card');
+                const content = card.querySelector('.collapsible-content');
+                const chevron = toggle.querySelector('.collapsible-chevron');
+
+                if (content.classList.contains('collapsed')) {
+                    // Expand
+                    content.classList.remove('collapsed');
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    chevron.style.transform = 'rotate(0deg)';
+                    // After transition, remove max-height to allow dynamic content
+                    setTimeout(() => {
+                        content.style.maxHeight = '';
+                    }, 250);
+                } else {
+                    // Collapse
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    // Force reflow
+                    content.offsetHeight;
+                    content.style.maxHeight = '0px';
+                    content.classList.add('collapsed');
+                    chevron.style.transform = 'rotate(-90deg)';
+                }
+            });
+        });
+    }
+
+    initCollapsibleSections();
 });

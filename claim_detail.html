@@ -119,68 +119,112 @@
 
                     <div class="grid gap-6 lg:grid-cols-3">
                         <div class="lg:col-span-2 space-y-6">
-                            <div class="rounded-xl border bg-card text-card-foreground shadow-sm">
-                                <div class="flex flex-col space-y-1.5 p-6">
-                                    <div class="flex items-center justify-between flex-wrap gap-2">
-                                        <h3 id="claim-id"
-                                            class="text-2xl font-semibold leading-none tracking-tight font-mono"></h3>
+                            <!-- Claim Info Card (Collapsible) -->
+                            <div class="rounded-xl border bg-card text-card-foreground shadow-sm collapsible-card">
+                                <button type="button"
+                                    class="collapsible-toggle flex items-center justify-between w-full p-6 text-left cursor-pointer hover:bg-muted/30 rounded-t-xl transition-colors">
+                                    <div class="flex flex-col space-y-1.5">
+                                        <div class="flex items-center justify-between flex-wrap gap-2">
+                                            <h3 id="claim-id"
+                                                class="text-2xl font-semibold leading-none tracking-tight font-mono">
+                                            </h3>
+                                        </div>
                                         <span id="claim-submitted-date" class="text-sm text-muted-foreground"></span>
                                     </div>
-                                </div>
-                                <div class="p-6 pt-0">
-                                    <div class="grid sm:grid-cols-2 gap-4 text-sm" id="claim-info-grid">
-                                        <!-- Populated via JS -->
-                                    </div>
-                                    <div id="duplicate-warning"
-                                        class="hidden mt-4 sm:col-span-2 flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-destructive">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                            stroke-linecap="round" stroke-linejoin="round"
-                                            class="lucide lucide-alert-triangle h-4 w-4 mt-0.5">
-                                            <path
-                                                d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
-                                            <path d="M12 9v4" />
-                                            <path d="M12 17h.01" />
-                                        </svg>
-                                        <div class="text-sm"><strong class="font-semibold">Duplicate flag:</strong>
-                                            <span id="duplicate-reason"></span></div>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        class="collapsible-chevron shrink-0 ml-2 text-muted-foreground transition-transform duration-200">
+                                        <path d="m6 9 6 6 6-6" />
+                                    </svg>
+                                </button>
+                                <div class="collapsible-content">
+                                    <div class="p-6 pt-0">
+                                        <div class="grid sm:grid-cols-2 gap-4 text-sm" id="claim-info-grid">
+                                            <!-- Populated via JS -->
+                                        </div>
+                                        <div id="duplicate-warning"
+                                            class="hidden mt-4 sm:col-span-2 flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-destructive">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="lucide lucide-alert-triangle h-4 w-4 mt-0.5">
+                                                <path
+                                                    d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                                                <path d="M12 9v4" />
+                                                <path d="M12 17h.01" />
+                                            </svg>
+                                            <div class="text-sm"><strong class="font-semibold">Duplicate flag:</strong>
+                                                <span id="duplicate-reason"></span>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="rounded-xl border bg-card text-card-foreground shadow-sm">
-                                <div class="flex flex-col space-y-1.5 p-6">
+                            <!-- Attachments Card (Collapsible) -->
+                            <div class="rounded-xl border bg-card text-card-foreground shadow-sm collapsible-card">
+                                <button type="button"
+                                    class="collapsible-toggle flex items-center justify-between w-full p-6 text-left cursor-pointer hover:bg-muted/30 rounded-t-xl transition-colors">
                                     <h3 class="text-2xl font-semibold leading-none tracking-tight">Attachments</h3>
-                                </div>
-                                <div class="p-6 pt-0">
-                                    <ul id="attachments-list" class="grid sm:grid-cols-2 gap-3">
-                                        <!-- Dynamic -->
-                                    </ul>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        class="collapsible-chevron shrink-0 ml-2 text-muted-foreground transition-transform duration-200">
+                                        <path d="m6 9 6 6 6-6" />
+                                    </svg>
+                                </button>
+                                <div class="collapsible-content">
+                                    <div class="p-6 pt-0">
+                                        <ul id="attachments-list" class="grid sm:grid-cols-2 gap-3">
+                                            <!-- Dynamic -->
+                                        </ul>
+                                    </div>
                                 </div>
                             </div>
 
-                            <div class="rounded-xl border bg-card text-card-foreground shadow-sm">
-                                <div class="flex flex-col space-y-1.5 p-6">
+                            <!-- Comments Card (Collapsible) -->
+                            <div class="rounded-xl border bg-card text-card-foreground shadow-sm collapsible-card">
+                                <button type="button"
+                                    class="collapsible-toggle flex items-center justify-between w-full p-6 text-left cursor-pointer hover:bg-muted/30 rounded-t-xl transition-colors">
                                     <h3 class="text-2xl font-semibold leading-none tracking-tight">Comments</h3>
-                                </div>
-                                <div class="p-6 pt-0 space-y-3">
-                                    <textarea id="comment-text" rows="3" placeholder="Write a comment…"
-                                        class="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"></textarea>
-                                    <div class="flex justify-end gap-2" id="action-buttons">
-                                        <!-- Buttons added via JS -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        class="collapsible-chevron shrink-0 ml-2 text-muted-foreground transition-transform duration-200">
+                                        <path d="m6 9 6 6 6-6" />
+                                    </svg>
+                                </button>
+                                <div class="collapsible-content">
+                                    <div class="p-6 pt-0 space-y-3">
+                                        <textarea id="comment-text" rows="3" placeholder="Write a comment…"
+                                            class="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"></textarea>
+                                        <div class="flex flex-wrap justify-end gap-2" id="action-buttons">
+                                            <!-- Buttons added via JS -->
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
                         <div>
-                            <div class="rounded-xl border bg-card text-card-foreground shadow-sm">
-                                <div class="flex flex-col space-y-1.5 p-6">
+                            <!-- Timeline Card (Collapsible) -->
+                            <div class="rounded-xl border bg-card text-card-foreground shadow-sm collapsible-card">
+                                <button type="button"
+                                    class="collapsible-toggle flex items-center justify-between w-full p-6 text-left cursor-pointer hover:bg-muted/30 rounded-t-xl transition-colors">
                                     <h3 class="text-2xl font-semibold leading-none tracking-tight">Status timeline</h3>
-                                </div>
-                                <div class="p-6 pt-0">
-                                    <div class="space-y-4" id="timeline">
-                                        <!-- Dynamic Timeline -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        class="collapsible-chevron shrink-0 ml-2 text-muted-foreground transition-transform duration-200">
+                                        <path d="m6 9 6 6 6-6" />
+                                    </svg>
+                                </button>
+                                <div class="collapsible-content">
+                                    <div class="p-6 pt-0">
+                                        <div class="space-y-4" id="timeline">
+                                            <!-- Dynamic Timeline -->
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -228,13 +272,73 @@
                                 class="mt-1.5 flex min-h-[60px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"></textarea>
                         </div>
                     </div>
-                    <div class="flex items-center justify-end gap-2 p-6 pt-0">
+                    <div class="flex flex-wrap items-center justify-end gap-2 p-6 pt-0">
                         <button type="button" id="transfer-cancel"
                             class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2">
                             Cancel
                         </button>
                         <button type="button" id="transfer-confirm"
                             class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-arrow-right-left mr-1.5">
+                                <path d="m16 3 4 4-4 4" />
+                                <path d="M20 7H4" />
+                                <path d="m8 21-4-4 4-4" />
+                                <path d="M4 17h16" />
+                            </svg>
+                            Confirm Transfer
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transfer to MAC Approver Modal -->
+            <div id="mac-transfer-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center">
+                <!-- Backdrop -->
+                <div id="mac-transfer-modal-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+                <!-- Modal Content -->
+                <div
+                    class="relative z-10 w-full max-w-md mx-4 rounded-xl border bg-card text-card-foreground shadow-2xl animate-in fade-in zoom-in-95">
+                    <div class="flex flex-col space-y-1.5 p-6 pb-4">
+                        <h3 class="text-lg font-semibold leading-none tracking-tight flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-arrow-right-left text-accent">
+                                <path d="m16 3 4 4-4 4" />
+                                <path d="M20 7H4" />
+                                <path d="m8 21-4-4 4-4" />
+                                <path d="M4 17h16" />
+                            </svg>
+                            Transfer to MAC Approver
+                        </h3>
+                        <p class="text-sm text-muted-foreground">Reassign this claim to another MAC approver who should
+                            review it.</p>
+                    </div>
+                    <div class="p-6 pt-0 space-y-4">
+                        <div>
+                            <label for="mac-transfer-select" class="text-sm font-medium leading-none">Select MAC
+                                Approver</label>
+                            <select id="mac-transfer-select"
+                                class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                                <option value="">— Choose MAC approver —</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="mac-transfer-comment" class="text-sm font-medium leading-none">Reason
+                                (optional)</label>
+                            <textarea id="mac-transfer-comment" rows="2"
+                                placeholder="e.g. This claim belongs to a different project under another MAC reviewer"
+                                class="mt-1.5 flex min-h-[60px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"></textarea>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-end gap-2 p-6 pt-0">
+                        <button type="button" id="mac-transfer-cancel"
+                            class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2">
+                            Cancel
+                        </button>
+                        <button type="button" id="mac-transfer-confirm"
+                            class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-accent text-accent-foreground hover:bg-accent/90 h-10 px-4 py-2">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round" class="lucide lucide-arrow-right-left mr-1.5">
@@ -256,6 +360,7 @@
     <script src="js/app.js"></script>
     <script src="js/auth.js"></script>
     <script src="js/claim_detail.js"></script>
+
 </body>
 
 </html>

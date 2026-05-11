@@ -7,6 +7,7 @@ function getInitialUsers() {
         { id: "2", name: "Suresh Sharma", email: "supervisor@tcs.com", role: "supervisor", department: "Engineering", manager: "4", status: "active", grade: "C4", band: "C", password: "password" },
         { id: "6", name: "Meera Nair", email: "supervisor2@tcs.com", role: "supervisor", department: "Operations", manager: "4", status: "active", grade: "C4", band: "C", password: "password" },
         { id: "3", name: "Anjali Desai", email: "mac@tcs.com", role: "mac_approver", department: "MAC", manager: "4", status: "active", grade: "C4", band: "C", password: "password" },
+        { id: "7", name: "Kavita Joshi", email: "mac2@tcs.com", role: "mac_approver", department: "MAC", manager: "4", status: "active", grade: "C4", band: "C", password: "password" },
         { id: "4", name: "Vikram Singh", email: "finance@tcs.com", role: "finance_approver", department: "Finance", manager: "5", status: "active", grade: "C5", band: "D", password: "password" },
         { id: "5", name: "Priya Patel", email: "admin@tcs.com", role: "admin", department: "Admin", manager: null, status: "active", grade: "C5", band: "D", password: "password" }
     ];

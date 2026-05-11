@@ -271,7 +271,17 @@ function queueForRole(role) {
             return true;
         });
     }
-    if (role === "mac_approver") return all.filter((c) => c.status === "MAC Review");
+    if (role === "mac_approver") {
+        return all.filter((c) => {
+            if (c.status !== "MAC Review") return false;
+            // If claim is assigned to a specific MAC approver, only that approver sees it
+            if (c.assignedMacApproverId) {
+                return c.assignedMacApproverId === session?.user?.id;
+            }
+            // Unassigned claims are visible to all MAC approvers
+            return true;
+        });
+    }
     if (role === "finance_approver") return all.filter((c) => c.status === "Finance Review");
     return all;
 }
@@ -288,7 +298,13 @@ function reportSummary() {
     return { count: all.length, byStatus, totalAmount, approvedAmount, approvedCount: approved.length };
 }
 
-function transferClaim(claimId, targetSupervisorId) {
+/**
+ * Transfer a claim to another approver.
+ * @param {string} claimId
+ * @param {string} targetUserId
+ * @param {string} transferType - 'supervisor' or 'mac_approver'
+ */
+function transferClaim(claimId, targetUserId, transferType) {
     const claims = listClaims();
     const session = getSession();
     if (!session) throw new Error("No session");
@@ -296,27 +312,36 @@ function transferClaim(claimId, targetSupervisorId) {
     const idx = claims.findIndex((c) => c.id === claimId);
     if (idx < 0) return;
 
-    // Look up target supervisor name from Auth (available globally)
+    // Look up target user name from Auth
     const allUsers = window.Auth ? window.Auth.listUsers() : [];
-    const targetUser = allUsers.find(u => u.id === targetSupervisorId);
-    const targetName = targetUser ? targetUser.name : targetSupervisorId;
+    const targetUser = allUsers.find(u => u.id === targetUserId);
+    const targetName = targetUser ? targetUser.name : targetUserId;
+
+    const roleLabel = transferType === 'mac_approver' ? 'MAC Approver' : 'Supervisor';
 
     const c = { ...claims[idx] };
-    c.assignedSupervisorId = targetSupervisorId;
+
+    // Set the appropriate assignment field
+    if (transferType === 'mac_approver') {
+        c.assignedMacApproverId = targetUserId;
+    } else {
+        c.assignedSupervisorId = targetUserId;
+    }
+
     c.timeline = [...c.timeline, {
         at: new Date().toISOString(),
         by: session.user.name,
         role: session.user.role,
-        action: `Transferred to ${targetName}`,
-        comment: `Claim reassigned from ${session.user.name} to ${targetName}`,
+        action: `Transferred to ${roleLabel} ${targetName}`,
+        comment: `Claim reassigned from ${session.user.name} to ${targetName} (${roleLabel})`,
     }];
 
     claims[idx] = c;
     saveClaims(claims);
-    audit(`Transferred claim ${claimId} to ${targetName}`);
+    audit(`Transferred claim ${claimId} to ${roleLabel} ${targetName}`);
     pushNotification({
         title: `Claim ${claimId} transferred to you`,
-        message: `${session.user.name} transferred claim ${claimId} to you for review.`,
+        message: `${session.user.name} transferred claim ${claimId} to you for ${roleLabel} review.`,
         link: `claim_detail.html?id=${claimId}`,
     });
 }
@@ -326,10 +351,15 @@ function listSupervisors() {
     return allUsers.filter(u => u.role === "supervisor" && u.status === "active");
 }
 
+function listMacApprovers() {
+    const allUsers = window.Auth ? window.Auth.listUsers() : [];
+    return allUsers.filter(u => u.role === "mac_approver" && u.status === "active");
+}
+
 // Expose to window for global access across pages
 window.Store = {
     listClaims, getClaim, createClaim, decideClaim, addComment,
     listNotifications, markAllRead, listAudit, listDuplicateLogs,
     queueForRole, reportSummary, getSlaRules, saveSlaRules,
-    transferClaim, listSupervisors
+    transferClaim, listSupervisors, listMacApprovers
 };
