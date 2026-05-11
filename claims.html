@@ -12,11 +12,11 @@
 <body class="bg-background text-foreground antialiased min-h-screen" data-protected="true">
     <div class="min-h-screen flex w-full">
         <!-- Sidebar -->
-        <aside class="hidden border-r bg-muted/40 lg:block w-[280px] shrink-0">
+        <aside class="hidden border-r bg-background lg:block w-[280px] shrink-0">
             <div class="flex h-full max-h-screen flex-col gap-2">
                 <div class="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
                     <a class="flex items-center gap-2 font-semibold" href="dashboard.html">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-route h-6 w-6"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-route h-8 w-8 bg-primary text-primary-foreground p-1.5 rounded-lg"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
                         <span class="">RouteX</span>
                     </a>
                 </div>
@@ -26,7 +26,7 @@
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-home h-4 w-4"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                             Dashboard
                         </a>
-                        <a href="claims.html" class="flex items-center gap-3 rounded-lg bg-muted px-3 py-2 text-primary transition-all hover:text-primary">
+                        <a href="claims.html" class="flex items-center gap-3 rounded-lg bg-gradient-primary text-primary-foreground shadow-md dark:shadow-none dark:bg-muted dark:text-primary px-3 py-2 transition-all dark:hover:text-primary">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text h-4 w-4"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
                             My Claims
                         </a>
@@ -42,7 +42,7 @@
         <!-- Main Content -->
         <div class="flex flex-col flex-1 min-w-0">
             <!-- Header -->
-            <header class="flex h-14 items-center gap-4 border-b bg-muted/40 px-4 lg:h-[60px] lg:px-6">
+            <header class="flex h-14 items-center gap-4 border-b bg-background px-4 lg:h-[60px] lg:px-6">
                 <div class="w-full flex-1"></div>
                 <!-- Theme Toggle -->
                 <button id="theme-toggle" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-accent hover:text-accent-foreground h-10 w-10 shrink-0">
@@ -131,3 +131,5 @@
     <script src="js/claims.js"></script>
 </body>
 </html>
+
+

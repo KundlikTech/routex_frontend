@@ -164,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('btn-revert').addEventListener('click', () => {
                 const comment = document.getElementById('comment-text').value;
                 if (!comment.trim()) {
-                    alert("Please provide a reason for reverting.");
+                    showToast("Please provide a reason for reverting.", "error");
                     return;
                 }
                 window.Store.decideClaim(claim.id, 'revert', comment);
@@ -175,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('btn-reject').addEventListener('click', () => {
                 const comment = document.getElementById('comment-text').value;
                 if (!comment.trim()) {
-                    alert("Please provide a reason for rejection.");
+                    showToast("Please provide a reason for rejection.", "error");
                     return;
                 }
                 window.Store.decideClaim(claim.id, 'reject', comment);

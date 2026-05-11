@@ -12,11 +12,11 @@
 <body class="bg-background text-foreground antialiased min-h-screen" data-protected="true">
     <div class="min-h-screen flex w-full">
         <!-- Sidebar -->
-        <aside class="hidden border-r bg-muted/40 lg:block w-[280px] shrink-0">
+        <aside class="hidden border-r bg-background lg:block w-[280px] shrink-0">
             <div class="flex h-full max-h-screen flex-col gap-2">
                 <div class="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
                     <a class="flex items-center gap-2 font-semibold" href="dashboard.html">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-route h-6 w-6"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-route h-8 w-8 bg-primary text-primary-foreground p-1.5 rounded-lg"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
                         <span class="">RouteX</span>
                     </a>
                 </div>
@@ -34,7 +34,7 @@
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clipboard-list h-4 w-4"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
                             Audit Logs
                         </a>
-                        <a href="admin_sla.html" class="flex items-center gap-3 rounded-lg bg-muted px-3 py-2 text-primary transition-all hover:text-primary">
+                        <a href="admin_sla.html" class="flex items-center gap-3 rounded-lg bg-gradient-primary text-primary-foreground shadow-md dark:shadow-none dark:bg-muted dark:text-primary px-3 py-2 transition-all dark:hover:text-primary">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock h-4 w-4"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                             SLA Rules
                         </a>
@@ -46,7 +46,7 @@
         <!-- Main Content -->
         <div class="flex flex-col flex-1 min-w-0">
             <!-- Header -->
-            <header class="flex h-14 items-center gap-4 border-b bg-muted/40 px-4 lg:h-[60px] lg:px-6">
+            <header class="flex h-14 items-center gap-4 border-b bg-background px-4 lg:h-[60px] lg:px-6">
                 <div class="w-full flex-1"></div>
                 <!-- Theme Toggle -->
                 <button id="theme-toggle" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-accent hover:text-accent-foreground h-10 w-10 shrink-0"></button>
@@ -91,3 +91,5 @@
     <script src="js/admin_sla.js"></script>
 </body>
 </html>
+
+

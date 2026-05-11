@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const confirmPassword = document.getElementById('confirm-password').value;
             
             if (password !== confirmPassword) {
-                alert('Passwords do not match.');
+                showToast('Passwords do not match.', 'error');
                 return;
             }
             
@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const user = usersList.find(u => u.email.toLowerCase() === emailInput.toLowerCase());
                 
                 if (!user) {
-                    alert('User not found. Try one of the demo accounts.');
+                    showToast('User not found. Try one of the demo accounts.', 'error');
                     submitBtn.innerHTML = originalBtnText;
                     submitBtn.disabled = false;
                     return;
@@ -122,50 +122,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const expectedPassword = user.password || 'password';
                 if (passwordInput !== expectedPassword) {
-                    alert('Invalid password.');
+                    showToast('Invalid password.', 'error');
                     submitBtn.innerHTML = originalBtnText;
                     submitBtn.disabled = false;
                     return;
                 }
 
-                // Generate OTP
-                const otp = Math.floor(100000 + Math.random() * 900000).toString();
-                
-                submitBtn.innerHTML = 'Sending OTP...';
-                
-                // EmailJS Integration
-                const templateParams = {
-                    email: user.email,
-                    passcode: otp,
-                    time: new Date(Date.now() + 5 * 60000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                // Simulate session creation
+                const session = {
+                    user,
+                    token: "mock_jwt_token_for_" + user.role,
+                    expiresAt: Date.now() + 86400000
                 };
 
-                if (typeof emailjs !== 'undefined') {
-                    emailjs.send('service_n3fzwmb', 'template_6j328qd', templateParams)
-                        .then(function(response) {
-                            console.log('OTP Email sent successfully!', response.status, response.text);
-                            
-                            // Store pending session and OTP
-                            const pendingSession = {
-                                user,
-                                token: "mock_jwt_token_for_" + user.role,
-                                expiresAt: Date.now() + 86400000,
-                                otp
-                            };
-                            localStorage.setItem('routex_pending_session', JSON.stringify(pendingSession));
-                            window.location.href = 'otp.html';
-                        }, function(error) {
-                            console.error('FAILED to send OTP email...', error);
-                            alert('Failed to send OTP to email. Please check your network or EmailJS configuration.');
-                            submitBtn.innerHTML = originalBtnText;
-                            submitBtn.disabled = false;
-                        });
-                } else {
-                    console.error("EmailJS not loaded.");
-                    alert("Email sending service is unavailable.");
-                    submitBtn.innerHTML = originalBtnText;
-                    submitBtn.disabled = false;
-                }
+                localStorage.setItem('routex_session', JSON.stringify(session));
+                window.location.href = 'dashboard.html';
             }, 800); // fake network delay
         });
 
@@ -185,50 +156,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 btn.classList.add('ring-2', 'ring-ring', 'ring-offset-2', 'ring-offset-background', 'bg-primary', 'text-primary-foreground');
                 btn.classList.remove('bg-transparent');
             });
-        });
-    }
-
-    // OTP Form Verification
-    const otpForm = document.getElementById('otp-form');
-    if (otpForm) {
-        otpForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const otpInput = document.getElementById('otp').value.trim();
-            const pendingStr = localStorage.getItem('routex_pending_session');
-            
-            if (!pendingStr) {
-                alert('Session expired. Please login again.');
-                window.location.href = 'login.html';
-                return;
-            }
-            
-            const submitBtn = otpForm.querySelector('button[type="submit"]');
-            const originalBtnText = submitBtn.innerHTML;
-            submitBtn.innerHTML = 'Verifying...';
-            submitBtn.disabled = true;
-
-            setTimeout(() => {
-                const pendingSession = JSON.parse(pendingStr);
-                
-                if (otpInput !== pendingSession.otp) {
-                    alert('Invalid OTP. Please try again.');
-                    submitBtn.innerHTML = originalBtnText;
-                    submitBtn.disabled = false;
-                    return;
-                }
-                
-                // OTP matches
-                localStorage.removeItem('routex_pending_session');
-                
-                const session = {
-                    user: pendingSession.user,
-                    token: pendingSession.token,
-                    expiresAt: pendingSession.expiresAt
-                };
-                
-                localStorage.setItem('routex_session', JSON.stringify(session));
-                window.location.href = 'dashboard.html';
-            }, 800);
         });
     }
 

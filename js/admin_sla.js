@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     saveBtn.addEventListener('click', () => {
         window.Store.saveSlaRules(rules);
-        alert('SLA rules saved successfully');
+        showToast('SLA rules saved successfully', 'success');
     });
 
     renderRules();

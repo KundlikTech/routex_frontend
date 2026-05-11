@@ -192,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('modal-save').addEventListener('click', () => {
         if (!fName.value || !fEmail.value || !fEmpId.value || !fDept.value) {
-            alert('Please fill out all required fields.');
+            showToast('Please fill out all required fields.', 'error');
             return;
         }
         

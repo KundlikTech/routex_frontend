@@ -1,4 +1,47 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Toast Notification System
+    window.showToast = function(message, type = 'info') {
+        let container = document.getElementById('toast-container');
+        if (!container) {
+            container = document.createElement('div');
+            container.id = 'toast-container';
+            container.className = 'fixed bottom-4 right-4 z-50 flex flex-col gap-2';
+            document.body.appendChild(container);
+        }
+
+
+
+
+        
+        
+        const toast = document.createElement('div');
+        const bgClass = type === 'error' ? 'bg-destructive text-destructive-foreground' : 
+                        type === 'success' ? 'bg-success text-success-foreground' : 
+                        'bg-primary text-primary-foreground';
+        
+        toast.className = `px-4 py-3 rounded shadow-lg transition-all duration-300 transform translate-y-full opacity-0 flex items-center gap-2 ${bgClass}`;
+        
+        const icon = type === 'error' ? `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>` : 
+                     type === 'success' ? `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>` : 
+                     `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`;
+                     
+        toast.innerHTML = `${icon} <span class="text-sm font-medium">${message}</span>`;
+        container.appendChild(toast);
+        
+        // Animate in
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-full', 'opacity-0');
+            });
+        });
+        
+        // Remove after 3s
+        setTimeout(() => {
+            toast.classList.add('opacity-0');
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    };
+
     // Theme Management
     const themeToggleBtn = document.getElementById('theme-toggle');
     const htmlElement = document.documentElement;
@@ -73,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
             nav.innerHTML = allowedItems.map(item => {
                 const isActive = currentPage === item.to || (currentPage === '' && item.to === 'dashboard.html');
                 const activeClass = isActive 
-                    ? "bg-muted text-primary" 
+                    ? "bg-primary text-primary-foreground dark:bg-muted dark:text-primary" 
                     : "text-muted-foreground hover:text-primary";
                 return `
                     <a href="${item.to}" class="flex items-center gap-3 rounded-lg px-3 py-2 transition-all mt-1 ${activeClass}">

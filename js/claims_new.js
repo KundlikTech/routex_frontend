@@ -52,11 +52,11 @@ document.addEventListener('DOMContentLoaded', () => {
         
         for (const f of Array.from(files)) {
             if (!allowed.includes(f.type)) {
-                alert(`Unsupported file ${f.name}. Must be PDF or JPG/PNG.`);
+                showToast(`Unsupported file ${f.name}. Must be PDF or JPG/PNG.`, 'error');
                 continue;
             }
             if (f.size > 5 * 1024 * 1024) {
-                alert(`File too large: ${f.name} exceeds 5 MB.`);
+                showToast(`File too large: ${f.name} exceeds 5 MB.`, 'error');
                 continue;
             }
             
@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Basic validation
         let valid = true;
         if (attachments.length === 0) {
-            alert('Please attach a PDF or image of your bill.');
+            showToast('Please attach a PDF or image of your bill.', 'error');
             valid = false;
         }
 
@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
             attachments
         });
 
-        alert(`Claim submitted! Reference: ${claim.id}`);
+        showToast(`Claim submitted! Reference: ${claim.id}`, 'success');
         window.location.href = `claim_detail.html?id=${claim.id}`;
     });
 });
