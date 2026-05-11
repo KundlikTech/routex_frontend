@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Header
         document.getElementById('claim-id').textContent = claim.id;
         document.getElementById('claim-submitted-date').textContent = `Submitted ${new Date(claim.submittedAt).toLocaleString()}`;
-        
+
         const badge = document.getElementById('status-badge');
         badge.textContent = claim.status;
         badge.className = `inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold shadow ${getStatusColor(claim.status)}`;
@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             attachmentsList.innerHTML = claim.attachments.map(a => {
                 const isImg = a.type.startsWith("image/");
-                const icon = isImg 
+                const icon = isImg
                     ? `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-image text-info"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>`
                     : `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text text-destructive"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>`;
                 return `
@@ -136,9 +136,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Actions
         const canDecide = STAGE_ROLE[claim.status] === session.user.role;
+        const isSupervisorStage = claim.status === "Supervisor Review" && session.user.role === "supervisor";
         const actionsContainer = document.getElementById('action-buttons');
-        
+
         if (canDecide) {
+            // Build the transfer button HTML (only for supervisor stage)
+            const transferBtnHtml = isSupervisorStage ? `
+                <button type="button" id="btn-transfer" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-warning bg-warning/10 text-warning-foreground hover:bg-warning/20 h-10 px-4 py-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right-left mr-1.5"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+                    Transfer to Supervisor
+                </button>
+            ` : '';
+
             actionsContainer.innerHTML = `
                 <button type="button" id="btn-reject" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x mr-1"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -148,6 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-corner-up-left mr-1"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
                     Revert to Employee
                 </button>
+                ${transferBtnHtml}
                 <button type="button" id="btn-approve" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check mr-1"><path d="M20 6 9 17l-5-5"/></svg>
                     Approve
@@ -182,6 +192,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.getElementById('comment-text').value = '';
                 renderClaim();
             });
+
+            // Transfer button logic (only when at Supervisor Review stage)
+            const transferBtn = document.getElementById('btn-transfer');
+            if (transferBtn) {
+                transferBtn.addEventListener('click', () => {
+                    openTransferModal(claim.id);
+                });
+            }
         } else {
             actionsContainer.innerHTML = `
                 <button type="button" id="btn-comment" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2">
@@ -200,4 +218,56 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     renderClaim();
+
+    // ── Transfer Modal Logic ──────────────────────────────────
+    let currentTransferClaimId = null;
+
+    function openTransferModal(claimId) {
+        currentTransferClaimId = claimId;
+        const modal = document.getElementById('transfer-modal');
+        const select = document.getElementById('transfer-supervisor-select');
+        const commentField = document.getElementById('transfer-comment');
+
+        // Populate dropdown with supervisors (excluding current user)
+        const supervisors = window.Store.listSupervisors().filter(s => s.id !== session.user.id);
+
+        select.innerHTML = `<option value="">— Choose supervisor —</option>` +
+            supervisors.map(s => `<option value="${s.id}">${s.name} (${s.department})</option>`).join('');
+
+        commentField.value = '';
+        modal.classList.remove('hidden');
+    }
+
+    function closeTransferModal() {
+        const modal = document.getElementById('transfer-modal');
+        modal.classList.add('hidden');
+        currentTransferClaimId = null;
+    }
+
+    // Modal event listeners
+    const transferCancelBtn = document.getElementById('transfer-cancel');
+    const transferConfirmBtn = document.getElementById('transfer-confirm');
+    const transferBackdrop = document.getElementById('transfer-modal-backdrop');
+
+    if (transferCancelBtn) {
+        transferCancelBtn.addEventListener('click', closeTransferModal);
+    }
+    if (transferBackdrop) {
+        transferBackdrop.addEventListener('click', closeTransferModal);
+    }
+    if (transferConfirmBtn) {
+        transferConfirmBtn.addEventListener('click', () => {
+            const select = document.getElementById('transfer-supervisor-select');
+            const targetId = select.value;
+
+            if (!targetId) {
+                alert('Please select a supervisor to transfer to.');
+                return;
+            }
+
+            window.Store.transferClaim(currentTransferClaimId, targetId);
+            closeTransferModal();
+            renderClaim();
+        });
+    }
 });

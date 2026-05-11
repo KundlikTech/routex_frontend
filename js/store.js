@@ -133,10 +133,10 @@ function createClaim(input) {
     const id = `C-${1000 + claims.length + 1}`;
     const session = getSession();
     if (!session) throw new Error("No active session");
-    
+
     const dup = checkDuplicate({ employeeId: input.employeeId, date: input.date, amount: input.amount, billNumber: input.billNumber });
     const sla = getSlaRules().find((s) => s.stage === "Supervisor Review");
-    
+
     const claim = {
         ...input,
         id,
@@ -150,14 +150,14 @@ function createClaim(input) {
             ...(dup.isDuplicate ? [{ at: new Date().toISOString(), by: "System", role: "system", action: "Duplicate flag", comment: dup.reason }] : []),
         ],
     };
-    
+
     saveClaims([claim, ...claims]);
-    
+
     if (dup.isDuplicate) {
         const logs = read(DUPLOG_KEY, []);
         write(DUPLOG_KEY, [{ id: `D-${Date.now()}`, claimId: id, at: new Date().toISOString(), reason: dup.reason, employee: input.employeeName }, ...logs]);
     }
-    
+
     audit(`Created claim ${id}`);
     notifyApproversFor(claim);
     return claim;
@@ -167,10 +167,10 @@ function decideClaim(id, decision, comment) {
     const claims = listClaims();
     const session = getSession();
     if (!session) throw new Error("No session");
-    
+
     const idx = claims.findIndex((c) => c.id === id);
     if (idx < 0) return;
-    
+
     const c = { ...claims[idx] };
     const ev = {
         at: new Date().toISOString(),
@@ -179,9 +179,9 @@ function decideClaim(id, decision, comment) {
         action: decision === "approve" ? "Approved" : decision === "reject" ? "Rejected" : "Reverted",
         comment,
     };
-    
+
     c.timeline = [...c.timeline, ev];
-    
+
     if (decision === "reject") {
         c.status = "Rejected";
     } else if (decision === "revert") {
@@ -191,7 +191,7 @@ function decideClaim(id, decision, comment) {
         const stageRule = getSlaRules().find((s) => s.stage === c.status);
         if (stageRule) c.slaDueAt = new Date(Date.now() + stageRule.hours * 3600000).toISOString();
     }
-    
+
     claims[idx] = c;
     saveClaims(claims);
     audit(`${decision === "approve" ? "Approved" : "Rejected"} ${id}`);
@@ -259,7 +259,18 @@ function listDuplicateLogs() {
 
 function queueForRole(role) {
     const all = listClaims();
-    if (role === "supervisor") return all.filter((c) => c.status === "Supervisor Review");
+    const session = getSession();
+    if (role === "supervisor") {
+        return all.filter((c) => {
+            if (c.status !== "Supervisor Review") return false;
+            // If claim is assigned to a specific supervisor, only that supervisor sees it
+            if (c.assignedSupervisorId) {
+                return c.assignedSupervisorId === session?.user?.id;
+            }
+            // Unassigned claims are visible to all supervisors
+            return true;
+        });
+    }
     if (role === "mac_approver") return all.filter((c) => c.status === "MAC Review");
     if (role === "finance_approver") return all.filter((c) => c.status === "Finance Review");
     return all;
@@ -277,9 +288,48 @@ function reportSummary() {
     return { count: all.length, byStatus, totalAmount, approvedAmount, approvedCount: approved.length };
 }
 
+function transferClaim(claimId, targetSupervisorId) {
+    const claims = listClaims();
+    const session = getSession();
+    if (!session) throw new Error("No session");
+
+    const idx = claims.findIndex((c) => c.id === claimId);
+    if (idx < 0) return;
+
+    // Look up target supervisor name from Auth (available globally)
+    const allUsers = window.Auth ? window.Auth.listUsers() : [];
+    const targetUser = allUsers.find(u => u.id === targetSupervisorId);
+    const targetName = targetUser ? targetUser.name : targetSupervisorId;
+
+    const c = { ...claims[idx] };
+    c.assignedSupervisorId = targetSupervisorId;
+    c.timeline = [...c.timeline, {
+        at: new Date().toISOString(),
+        by: session.user.name,
+        role: session.user.role,
+        action: `Transferred to ${targetName}`,
+        comment: `Claim reassigned from ${session.user.name} to ${targetName}`,
+    }];
+
+    claims[idx] = c;
+    saveClaims(claims);
+    audit(`Transferred claim ${claimId} to ${targetName}`);
+    pushNotification({
+        title: `Claim ${claimId} transferred to you`,
+        message: `${session.user.name} transferred claim ${claimId} to you for review.`,
+        link: `claim_detail.html?id=${claimId}`,
+    });
+}
+
+function listSupervisors() {
+    const allUsers = window.Auth ? window.Auth.listUsers() : [];
+    return allUsers.filter(u => u.role === "supervisor" && u.status === "active");
+}
+
 // Expose to window for global access across pages
 window.Store = {
     listClaims, getClaim, createClaim, decideClaim, addComment,
     listNotifications, markAllRead, listAudit, listDuplicateLogs,
-    queueForRole, reportSummary, getSlaRules, saveSlaRules
+    queueForRole, reportSummary, getSlaRules, saveSlaRules,
+    transferClaim, listSupervisors
 };

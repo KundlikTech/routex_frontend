@@ -5,6 +5,7 @@ function getInitialUsers() {
     return [
         { id: "1", name: "Ramesh Kumar", email: "employee@tcs.com", role: "employee", department: "Engineering", manager: "2", status: "active", grade: "C3", band: "B", password: "password" },
         { id: "2", name: "Suresh Sharma", email: "supervisor@tcs.com", role: "supervisor", department: "Engineering", manager: "4", status: "active", grade: "C4", band: "C", password: "password" },
+        { id: "6", name: "Meera Nair", email: "supervisor2@tcs.com", role: "supervisor", department: "Operations", manager: "4", status: "active", grade: "C4", band: "C", password: "password" },
         { id: "3", name: "Anjali Desai", email: "mac@tcs.com", role: "mac_approver", department: "MAC", manager: "4", status: "active", grade: "C4", band: "C", password: "password" },
         { id: "4", name: "Vikram Singh", email: "finance@tcs.com", role: "finance_approver", department: "Finance", manager: "5", status: "active", grade: "C5", band: "D", password: "password" },
         { id: "5", name: "Priya Patel", email: "admin@tcs.com", role: "admin", department: "Admin", manager: null, status: "active", grade: "C5", band: "D", password: "password" }
@@ -45,7 +46,7 @@ window.Auth = {
 document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.getElementById('login-form');
     const registerForm = document.getElementById('register-form');
-    
+
     if (registerForm) {
         registerForm.addEventListener('submit', (e) => {
             e.preventDefault();
@@ -55,17 +56,17 @@ document.addEventListener('DOMContentLoaded', () => {
             const department = document.getElementById('department').value.trim();
             const password = document.getElementById('password').value;
             const confirmPassword = document.getElementById('confirm-password').value;
-            
+
             if (password !== confirmPassword) {
                 alert('Passwords do not match.');
                 return;
             }
-            
+
             const submitBtn = registerForm.querySelector('button[type="submit"]');
             const originalBtnText = submitBtn.innerHTML;
             submitBtn.innerHTML = 'Registering...';
             submitBtn.disabled = true;
-            
+
             setTimeout(() => {
                 const user = {
                     id: `u${Date.now()}`,
@@ -78,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     password
                 };
                 upsertUser(user);
-                
+
                 window.location.href = `login.html?email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`;
             }, 800);
         });
@@ -103,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const emailInput = document.getElementById('email').value.trim();
             const passwordInput = document.getElementById('password').value;
             const submitBtn = loginForm.querySelector('button[type="submit"]');
-            
+
             // Basic UI loading state
             const originalBtnText = submitBtn.innerHTML;
             submitBtn.innerHTML = 'Signing in...';
@@ -112,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 const usersList = listUsers();
                 const user = usersList.find(u => u.email.toLowerCase() === emailInput.toLowerCase());
-                
+
                 if (!user) {
                     alert('User not found. Try one of the demo accounts.');
                     submitBtn.innerHTML = originalBtnText;
@@ -147,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const email = btn.getAttribute('data-email');
                 document.getElementById('email').value = email;
                 document.getElementById('password').value = 'password';
-                
+
                 // Update active state visual
                 quickBtns.forEach(b => {
                     b.classList.remove('ring-2', 'ring-ring', 'ring-offset-2', 'ring-offset-background', 'bg-primary', 'text-primary-foreground');
