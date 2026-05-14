@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="js/theme-init.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - RouteX Claim Hub</title>
+    <!-- ---------- NEW CHANGE: FONT AWESOME FIX ---------- -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- ---------- END ---------- -->
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <!-- Custom CSS for variables -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-background text-foreground antialiased min-h-screen">
+    <div class="min-h-screen grid lg:grid-cols-2 bg-gradient-surface">
+
+        <!-- Left Banner (Hidden on Mobile) -->
+        <div
+            class="hidden lg:flex flex-col justify-between p-10 bg-gradient-primary text-primary-foreground relative overflow-hidden">
+            <!-- ---------- NEW CHANGE: HEADER BAR WITH LEFT + RIGHT ALIGN ---------- -->
+            <div class="flex items-center justify-between w-full">
+
+                <!-- LEFT SIDE (UNCHANGED LOGO) -->
+                <div class="flex items-center gap-2">
+                    <div class="h-10 w-10 rounded-md bg-primary-foreground/15 grid place-items-center backdrop-blur">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <circle cx="6" cy="19" r="3" />
+                            <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
+                            <circle cx="18" cy="5" r="3" />
+                        </svg>
+                    </div>
+
+                    <div>
+                        <div class="text-lg font-bold tracking-tight">RouteX</div>
+                        <div class="text-xs opacity-80">TCS SGB Travel</div>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE (HOME ICON) -->
+                <!-- ---------- CHANGE: fixed navigation (no back) ---------- -->
+                <button onclick="goHome()"
+                    class="h-10 w-10 flex items-center justify-center rounded-lg bg-primary-foreground/15 hover:bg-primary-foreground/25 transition">
+                    <i class="fas fa-home text-white text-lg"></i>
+                </button>
+                <!-- ---------- END CHANGE ---------- -->
+
+            </div>
+            <!-- ---------- END CHANGE ---------- -->
+
+
+            <div class="space-y-4 relative z-10">
+                <h1 class="text-4xl font-bold leading-tight max-w-md">Local conveyance, simplified.</h1>
+                <p class="opacity-90 max-w-md">
+                    Submit, approve, and audit local conveyance claims with real-time duplicate detection,
+                    SLA-aware approvals, and complete traceability.
+                </p>
+                <!-- ✅ ROLE SELECTION PREMIUM -->
+                <div class="mt-10">
+
+                    <!-- Title -->
+                    <div class="text-lg font-semibold text-white mb-4 flex items-center gap-3">
+                        Choose your role
+                        <span class="h-2 w-2 bg-white rounded-full animate-pulse"></span>
+                    </div>
+
+                    <!-- Grid -->
+                    <div class="grid grid-cols-3 sm:grid-cols-5 gap-4">
+
+                        <!-- Employee -->
+                        <button type="button" data-email="employee@tcs.com"
+                            class="quick-login-btn role-card flex flex-col items-center justify-center">
+                            <div class="icon-box">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="icon" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor" stroke-width="1.8">
+                                    <circle cx="12" cy="8" r="4" />
+                                    <path d="M4 20c0-4 4-6 8-6s8 2 8 6" />
+                                </svg>
+                            </div>
+                            <span class="mt-2 text-xs">Employee</span>
+                        </button>
+
+                        <!-- Supervisor -->
+                        <button type="button" data-email="supervisor@tcs.com"
+                            class="quick-login-btn role-card flex flex-col items-center">
+                            <div class="icon-box">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="icon" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor" stroke-width="1.8">
+                                    <circle cx="9" cy="7" r="4" />
+                                    <path d="M17 11v-4m0 0l-2 2m2-2l2 2" />
+                                    <path d="M2 21c0-4 4-6 7-6" />
+                                </svg>
+                            </div>
+
+                            <span class="mt-2 text-xs">Supervisor</span>
+                        </button>
+
+                        <!-- MAC -->
+                        <button type="button" data-email="mac@tcs.com"
+                            class="quick-login-btn role-card flex flex-col items-center">
+                            <div class="icon-box">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="icon" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor" stroke-width="1.8">
+                                    <path d="M12 2l8 4v6c0 6-8 10-8 10s-8-4-8-10V6z" />
+                                </svg>
+                            </div>
+                            <span class="mt-2 text-xs">MAC</span>
+                        </button>
+
+                        <!-- Finance -->
+                        <button type="button" data-email="finance@tcs.com"
+                            class="quick-login-btn role-card flex flex-col items-center">
+                            <div class="icon-box">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="icon" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor" stroke-width="1.8">
+                                    <path d="M12 2v20" />
+                                    <path d="M17 5H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H7" />
+                                </svg>
+                            </div>
+                            <span class="mt-2 text-xs">Finance</span>
+                        </button>
+
+                        <!-- Admin -->
+                        <button type="button" data-email="admin@tcs.com"
+                            class="quick-login-btn role-card flex flex-col items-center">
+                            <div class="icon-box">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="icon" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor" stroke-width="1.8">
+                                    <circle cx="12" cy="12" r="3" />
+                                    <path
+                                        d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l0 0a2 2 0 1 1-2.8 2.8l0 0a1.7 1.7 0 0 0-1.8-.3" />
+                                    <path
+                                        d="M4.6 9a1.7 1.7 0 0 1-.3-1.8l0 0a2 2 0 1 1 2.8-2.8l0 0a1.7 1.7 0 0 1 1.8.3" />
+                                </svg>
+                            </div>
+
+                            <span class="mt-2 text-xs">Admin</span>
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="text-xs opacity-70">© 2026 Tata Consultancy Services</div>
+            <div class="absolute -right-32 -bottom-32 h-96 w-96 rounded-full bg-primary-foreground/10 blur-3xl"></div>
+        </div>
+
+        <!-- Right Form Panel -->
+        <div class="flex items-center justify-center p-6">
+            <div class="w-full max-w-md rounded-xl border bg-card text-card-foreground shadow-elevated">
+                <div class="flex flex-col space-y-1.5 p-6">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-2xl font-semibold leading-none tracking-tight">Sign in</h3>
+                        <!-- Theme Toggle Button -->
+                        <button id="theme-toggle"
+                            class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-accent hover:text-accent-foreground h-10 w-10"
+                            aria-label="Toggle theme">
+                            <!-- Icon is injected by app.js -->
+                        </button>
+                    </div>
+                    <p class="text-sm text-muted-foreground">Use your TCS corporate credentials.</p>
+                </div>
+
+                <div class="p-6 pt-0">
+                    <form id="login-form" class="space-y-4">
+                        <div class="space-y-2">
+                            <label for="email"
+                                class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Email</label>
+                            <input id="email" type="email" autocomplete="username" required
+                                class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
+                        </div>
+                        <div class="space-y-2">
+                            <label for="password"
+                                class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Password</label>
+                            <input id="password" type="password" autocomplete="current-password" required
+                                class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
+                        </div>
+                        <button type="submit"
+                            class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 w-full">
+                            Sign in
+                        </button>
+                    </form>
+
+                    <!-- <div class="mt-6">
+                        <div class="text-xs text-muted-foreground mb-2">Demo accounts (password: <code class="text-foreground font-mono">password</code>)</div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <-- Quick Login Buttons >
+                            <button type="button" data-email="employee@tcs.com" class="quick-login-btn inline-flex items-center justify-center whitespace-nowrap rounded-md text-xs font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input h-8 px-3 ring-2 ring-ring ring-offset-2 ring-offset-background bg-primary text-primary-foreground">Employee</button>
+                            <button type="button" data-email="supervisor@tcs.com" class="quick-login-btn inline-flex items-center justify-center whitespace-nowrap rounded-md text-xs font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-transparent hover:bg-accent hover:text-accent-foreground h-8 px-3">Supervisor</button>
+                            <button type="button" data-email="mac@tcs.com" class="quick-login-btn inline-flex items-center justify-center whitespace-nowrap rounded-md text-xs font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-transparent hover:bg-accent hover:text-accent-foreground h-8 px-3">MAC Approver</button>
+                            <button type="button" data-email="finance@tcs.com" class="quick-login-btn inline-flex items-center justify-center whitespace-nowrap rounded-md text-xs font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-transparent hover:bg-accent hover:text-accent-foreground h-8 px-3">Finance Approver</button>
+                            <button type="button" data-email="admin@tcs.com" class="quick-login-btn inline-flex items-center justify-center whitespace-nowrap rounded-md text-xs font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-transparent hover:bg-accent hover:text-accent-foreground h-8 px-3">Admin</button>
+                        </div>
+                    </div> -->
+
+                    <div class="mt-6 text-center text-sm text-muted-foreground">
+                        <!-- meet changes -->
+                        <!-- Don't have an account?  -->
+                        <!-- <a href="register.html" class="text-primary font-medium hover:underline">Register here</a> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <!-- ---------- NEW CHANGE: PREVENT BACK ---------- -->
+    <script>
+        function goHome() {
+            // Replace prevents back navigation
+            window.location.replace("index.html");
+        }
+
+        // Extra safety (blocks back navigation)
+        if (window.history && window.history.pushState) {
+            window.history.pushState(null, null, window.location.href);
+            window.onpopstate = function () {
+                window.history.go(1);
+            };
+        }
+    </script>
+    <!-- ---------- END ---------- -->
+</body>
+
+</html>
+

@@ -1,0 +1,273 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/theme-init.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claim Detail - RouteX Claim Hub</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body class="bg-background text-foreground antialiased min-h-screen" data-protected="true">
+    <div class="min-h-screen flex w-full">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="hidden border-r bg-gradient-primary text-white lg:block w-[280px] shrink-0 transition-all duration-200">
+            <div class="flex h-full max-h-screen flex-col gap-2">
+                <div class="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
+                    <a class="flex items-center gap-2 font-semibold" href="dashboard.html">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-route h-8 w-8 bg-primary text-primary-foreground p-1.5 rounded-lg"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>                        <span class="">RouteX</span>
+                    </a>
+                </div>
+                <div class="flex-1 overflow-auto py-2">
+                    <nav class="grid items-start px-2 text-sm font-medium lg:px-4">
+                        <a href="dashboard.html" class="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-home h-4 w-4"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                            Dashboard
+                        </a>
+                        <a href="claims.html" class="flex items-center gap-3 rounded-lg bg-muted px-3 py-2 text-primary transition-all hover:text-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text h-4 w-4"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+                            My Claims
+                        </a>
+                        <a href="claims_new.html" class="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus-circle h-4 w-4"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+                            New Claim
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex flex-col flex-1 min-w-0">
+            <!-- Header -->
+            <header class="flex h-14 items-center gap-4 border-b bg-muted/40 px-4 lg:h-[60px] lg:px-6">
+                <div class="w-full flex-1"></div>
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-accent hover:text-accent-foreground h-10 w-10 shrink-0"></button>
+                <!-- User Menu -->
+                <div class="flex items-center gap-3 ml-auto">
+                    <div class="hidden md:flex flex-col text-right">
+                        <span class="text-sm font-medium user-name-display">Loading...</span>
+                        <span class="text-xs text-muted-foreground user-email-display">loading@tcs.com</span>
+                    </div>
+                    <button id="logout-btn" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2">
+                        Logout
+                    </button>
+                </div>
+            </header>
+
+            <!-- Main Scroll Area -->
+            <main class="flex-1 overflow-y-auto p-4 lg:p-6" id="claim-detail-container">
+                <div class="text-center py-20 text-muted-foreground" id="loading-msg">Loading...</div>
+                
+                <div id="content" class="hidden space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="window.history.back()" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-accent hover:text-accent-foreground h-9 px-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left h-4 w-4 mr-1"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                            Back
+                        </button>
+                        <div class="flex items-center gap-2">
+                            <div id="status-badge" class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold shadow border-transparent"></div>
+                            <div id="sla-countdown" class="hidden inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold"></div>
+                        </div>
+                    </div>
+
+                    <!-- Edit/Resubmit button for Draft/Reverted claims -->
+                    <div id="edit-action-box" class="hidden w-full"></div>
+
+                    <div class="grid gap-6 lg:grid-cols-3">
+                        <div class="lg:col-span-2 space-y-6">
+                            <div class="rounded-xl border bg-card text-card-foreground shadow-sm">
+                                <div class="flex flex-col space-y-1.5 p-6">
+                                    <div class="flex items-center justify-between flex-wrap gap-2">
+                                        <h3 id="claim-id" class="text-2xl font-semibold leading-none tracking-tight font-mono"></h3>
+                                        <span id="claim-submitted-date" class="text-sm text-muted-foreground"></span>
+                                    </div>
+                                </div>
+                                <div class="p-6 pt-0">
+                                    <div class="grid sm:grid-cols-2 gap-4 text-sm" id="claim-info-grid">
+                                        <!-- Populated via JS -->
+                                    </div>
+                                    <div id="duplicate-warning" class="hidden mt-4 sm:col-span-2 flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-destructive">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-alert-triangle h-4 w-4 mt-0.5"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                                        <div class="text-sm"><strong class="font-semibold">Duplicate flag:</strong> <span id="duplicate-reason"></span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="rounded-xl border bg-card text-card-foreground shadow-sm">
+                                <div class="flex flex-col space-y-1.5 p-6">
+                                    <h3 class="text-2xl font-semibold leading-none tracking-tight">Attachments</h3>
+                                </div>
+                                <div class="p-6 pt-0">
+                                    <ul id="attachments-list" class="grid sm:grid-cols-2 gap-3">
+                                        <!-- Dynamic -->
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="rounded-xl border bg-card text-card-foreground shadow-sm">
+                                <div class="flex flex-col space-y-1.5 p-6">
+                                    <h3 class="text-2xl font-semibold leading-none tracking-tight">Comments</h3>
+                                </div>
+                                <div class="p-6 pt-0 space-y-3">
+                                    <textarea id="comment-text" rows="3" placeholder="Write a comment…" class="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"></textarea>
+                                    <div class="flex justify-end gap-2" id="action-buttons">
+                                        <!-- Buttons added via JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="rounded-xl border bg-card text-card-foreground shadow-sm">
+                                <div class="flex flex-col space-y-1.5 p-6">
+                                    <h3 class="text-2xl font-semibold leading-none tracking-tight">Status timeline</h3>
+                                </div>
+                                <div class="p-6 pt-0">
+                                    <div class="space-y-4" id="timeline">
+                                        <!-- Dynamic Timeline -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+               <!-- Transfer to Supervisor Modal -->
+            <div id="transfer-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center">
+                <!-- Backdrop -->
+                <div id="transfer-modal-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+                <!-- Modal Content -->
+                <div
+                    class="relative z-10 w-full max-w-md mx-4 rounded-xl border bg-card text-card-foreground shadow-2xl animate-in fade-in zoom-in-95">
+                    <div class="flex flex-col space-y-1.5 p-6 pb-4">
+                        <h3 class="text-lg font-semibold leading-none tracking-tight flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-arrow-right-left text-primary">
+                                <path d="m16 3 4 4-4 4" />
+                                <path d="M20 7H4" />
+                                <path d="m8 21-4-4 4-4" />
+                                <path d="M4 17h16" />
+                            </svg>
+                            Reassign to Supervisor
+                        </h3>
+                        <p class="text-sm text-muted-foreground">Reassign this claim to the correct supervisor who
+                            manages this employee's team.</p>
+                    </div>
+                    <div class="p-6 pt-0 space-y-4">
+                        <div>
+                            <label for="transfer-supervisor-select" class="text-sm font-medium leading-none">Select
+                                Supervisors</label>
+                            <select id="transfer-supervisor-select"
+                                class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                                <option value="">— Choose supervisor —</option>
+                                <option value="">— Choose supervisor —</option>
+                                <option value="">— Choose supervisor —</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="transfer-comment" class="text-sm font-medium leading-none">Reason
+                                (optional)</label>
+                            <textarea id="transfer-comment" rows="2"
+                                placeholder="e.g. This employee belongs to Team B under Supervisor X"
+                                class="mt-1.5 flex min-h-[60px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"></textarea>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-end gap-2 p-6 pt-0">
+                        <button type="button" id="transfer-cancel"
+                            class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2">
+                            Cancel
+                        </button>
+                        <button type="button" id="transfer-confirm"
+                            class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-arrow-right-left mr-1.5">
+                                <path d="m16 3 4 4-4 4" />
+                                <path d="M20 7H4" />
+                                <path d="m8 21-4-4 4-4" />
+                                <path d="M4 17h16" />
+                            </svg>
+                            Confirm Transfer
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transfer to MAC Approver Modal -->
+            <div id="mac-transfer-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center">
+                <!-- Backdrop -->
+                <div id="mac-transfer-modal-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+                <!-- Modal Content -->
+                <div
+                    class="relative z-10 w-full max-w-md mx-4 rounded-xl border bg-card text-card-foreground shadow-2xl animate-in fade-in zoom-in-95">
+                    <div class="flex flex-col space-y-1.5 p-6 pb-4">
+                        <h3 class="text-lg font-semibold leading-none tracking-tight flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-arrow-right-left text-accent">
+                                <path d="m16 3 4 4-4 4" />
+                                <path d="M20 7H4" />
+                                <path d="m8 21-4-4 4-4" />
+                                <path d="M4 17h16" />
+                            </svg>
+                            Reassign to MAC Approver
+                        </h3>
+                        <p class="text-sm text-muted-foreground">Reassign this claim to another MAC approver who should
+                            review it.</p>
+                    </div>
+                    <div class="p-6 pt-0 space-y-4">
+                        <div>
+                            <label for="mac-transfer-select" class="text-sm font-medium leading-none">Select MAC
+                                Approver</label>
+                            <select id="mac-transfer-select"
+                                class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                                <option value="">— Choose MAC approver —</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="mac-transfer-comment" class="text-sm font-medium leading-none">Reason
+                                (optional)</label>
+                            <textarea id="mac-transfer-comment" rows="2"
+                                placeholder="e.g. This claim belongs to a different project under another MAC reviewer"
+                                class="mt-1.5 flex min-h-[60px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"></textarea>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-end gap-2 p-6 pt-0">
+                        <button type="button" id="mac-transfer-cancel"
+                            class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2">
+                            Cancel
+                        </button>
+                        <button type="button" id="mac-transfer-confirm"
+                            class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-accent text-accent-foreground hover:bg-accent/90 h-10 px-4 py-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-arrow-right-left mr-1.5">
+                                <path d="m16 3 4 4-4 4" />
+                                <path d="M20 7H4" />
+                                <path d="m8 21-4-4 4-4" />
+                                <path d="M4 17h16" />
+                            </svg>
+                            Confirm Transfer
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/store.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/claim_detail.js"></script>
+</body>
+</html>
+
+

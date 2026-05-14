@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/theme-init.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Claim - RouteX Claim Hub</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-background text-foreground antialiased min-h-screen" data-protected="true">
+    <div class="min-h-screen flex w-full">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="hidden border-r bg-gradient-primary text-white lg:block w-[280px] shrink-0 transition-all duration-200">
+            <div class="flex h-full max-h-screen flex-col gap-2">
+                <div class="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
+                    <a class="flex items-center gap-2 font-semibold" href="dashboard.html">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-route h-8 w-8 bg-primary text-primary-foreground p-1.5 rounded-lg"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>                        <span class="">RouteX</span>
+                    </a>
+                </div>
+                <div class="flex-1 overflow-auto py-2">
+                    <nav class="grid items-start px-2 text-sm font-medium lg:px-4">
+                        <a href="dashboard.html" class="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-home h-4 w-4"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                            Dashboard
+                        </a>
+                        <a href="claims.html" class="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text h-4 w-4"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+                            My Claims
+                        </a>
+                        <a href="claims_new.html" class="flex items-center gap-3 rounded-lg bg-muted px-3 py-2 text-primary transition-all hover:text-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus-circle h-4 w-4"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+                            New Claim
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex flex-col flex-1 min-w-0">
+            <!-- Header -->
+            <header class="flex h-14 items-center gap-4 border-b bg-muted/40 px-4 lg:h-[60px] lg:px-6">
+                <div class="w-full flex-1"></div>
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-accent hover:text-accent-foreground h-10 w-10 shrink-0">
+                    <!-- Icon injected by app.js -->
+                </button>
+                <!-- User Menu -->
+                <div class="flex items-center gap-3 ml-auto">
+                    <div class="hidden md:flex flex-col text-right">
+                        <span class="text-sm font-medium user-name-display">Loading...</span>
+                        <span class="text-xs text-muted-foreground user-email-display">loading@tcs.com</span>
+                    </div>
+                    <button id="logout-btn" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2">
+                        Logout
+                    </button>
+                </div>
+            </header>
+
+            <!-- Main Scroll Area -->
+            <main class="flex-1 overflow-y-auto p-4 lg:p-6">
+                
+                <div class="max-w-3xl mx-auto space-y-6">
+                    <div>
+                        <h1 class="text-2xl font-bold tracking-tight">New conveyance claim</h1>
+                        <p class="text-sm text-muted-foreground">Provide trip details and upload your bill. We'll auto-check for duplicates.</p>
+                    </div>
+
+                    <div class="rounded-xl border bg-card text-card-foreground shadow-card">
+                        <div class="flex flex-col space-y-1.5 p-6">
+                            <h3 class="text-2xl font-semibold leading-none tracking-tight">Trip details</h3>
+                            <p class="text-sm text-muted-foreground">All fields are required.</p>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <form id="new-claim-form" class="space-y-5">
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div class="space-y-1.5">
+                                        <label for="date" class="text-sm font-medium leading-none">Date</label>
+                                        <input id="date" type="date" required class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                                        <p id="err-date" class="text-xs text-destructive hidden"></p>
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <label for="mode" class="text-sm font-medium leading-none">Mode of transport</label>
+                                        <select id="mode" required class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                                            <option value="Cab">Cab</option>
+                                            <option value="Auto">Auto</option>
+                                            <option value="Bus">Bus</option>
+                                            <option value="Metro">Metro</option>
+                                            <option value="Train">Train</option>
+                                          
+                                        </select>
+                                        <p id="err-mode" class="text-xs text-destructive hidden"></p>
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <label for="from" class="text-sm font-medium leading-none">From</label>
+                                        <input id="from" type="text" required placeholder="e.g. Office - Siruseri" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                                        <p id="err-from" class="text-xs text-destructive hidden"></p>
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <label for="to" class="text-sm font-medium leading-none">To</label>
+                                        <input id="to" type="text" required placeholder="e.g. Client Site - Guindy" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                                        <p id="err-to" class="text-xs text-destructive hidden"></p>
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <label for="bill" class="text-sm font-medium leading-none">Bill / receipt number</label>
+                                        <input id="bill" type="text" required placeholder="BILL-12345" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                                        <p id="err-bill" class="text-xs text-destructive hidden"></p>
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <label for="amount" class="text-sm font-medium leading-none">Amount (₹)</label>
+                                        <input id="amount" type="number" step="0.01" min="0" required class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                                        <p id="err-amount" class="text-xs text-destructive hidden"></p>
+                                    </div>
+                                </div>
+                                <div class="space-y-1.5">
+                                    <label for="purpose" class="text-sm font-medium leading-none">Purpose</label>
+                                    <textarea id="purpose" rows="3" required placeholder="e.g. Client meeting at TCS Guindy office" class="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"></textarea>
+                                    <p id="err-purpose" class="text-xs text-destructive hidden"></p>
+                                </div>
+
+                                <!-- Duplicate Alert Container -->
+                                <div id="dup-alert" class="hidden relative w-full rounded-lg border p-4 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground">
+                                    <svg id="dup-icon-warn" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-alert-triangle h-4 w-4 hidden"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                                    <svg id="dup-icon-ok" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle-2 h-4 w-4 text-success hidden"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                                    <h5 id="dup-title" class="mb-1 font-medium leading-none tracking-tight"></h5>
+                                    <div id="dup-desc" class="text-sm [&_p]:leading-relaxed"></div>
+                                </div>
+
+                                <div>
+                                    <label class="text-sm font-medium leading-none">Bill upload (PDF/JPG/PNG, max 15 MB each)</label>
+                                    <label for="files" class="mt-2 flex flex-col items-center justify-center gap-2 border-2 border-dashed border-border rounded-lg p-6 cursor-pointer hover:bg-muted/50 transition-base">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-up h-6 w-6 text-muted-foreground"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 12v6"/><path d="m9 15 3-3 3 3"/></svg>
+                                        <span class="text-sm">Click to upload or drop files here</span>
+                                        <input id="files" type="file" multiple accept="application/pdf,image/jpeg,image/png" class="hidden">
+                                    </label>
+                                    <ul id="attachments-list" class="mt-3 space-y-1.5 hidden">
+                                        <!-- Attachments will be rendered here -->
+                                    </ul>
+                                </div>
+
+                                <div class="flex justify-end gap-2">
+                                    <a href="claims.html" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2">Cancel</a>
+                                    <button type="button" id="draft-btn" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2">Save Draft</button>
+                                    <button type="submit" id="submit-btn" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 disabled:opacity-50">
+                                        Submit claim
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/claims_new.js"></script>
+</body>
+</html>
+

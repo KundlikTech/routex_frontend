@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RouteX - Data Seeder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .log-line { padding: 2px 0; font-size: 13px; font-family: monospace; }
+        .log-ok { color: #16a34a; }
+        .log-warn { color: #d97706; }
+        .log-info { color: #2563eb; }
+    </style>
+</head>
+<body class="bg-gray-950 text-white min-h-screen p-8">
+    <div class="max-w-3xl mx-auto">
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-white mb-1">🌱 RouteX Data Seeder</h1>
+            <p class="text-gray-400 text-sm">This page seeds 37 users and 100 claims into localStorage. Open this page once, then navigate to the app.</p>
+        </div>
+
+        <div class="bg-gray-900 rounded-xl border border-gray-700 p-6 mb-6">
+            <button id="seed-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors text-lg">
+                ▶ Run Seed
+            </button>
+            <button id="clear-btn" class="w-full mt-3 bg-red-700 hover:bg-red-800 text-white font-semibold py-2 px-6 rounded-lg transition-colors text-sm">
+                🗑 Clear All Data (Reset)
+            </button>
+        </div>
+
+        <div class="bg-gray-900 rounded-xl border border-gray-700 p-4">
+            <div class="text-xs text-gray-500 mb-2">Console Log</div>
+            <div id="log" class="max-h-96 overflow-y-auto"></div>
+        </div>
+
+        <div id="go-btn-wrap" class="mt-6 hidden">
+            <a href="dashboard.html" class="block w-full text-center bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors">
+                ✅ Seed Complete — Go to Dashboard →
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const logEl = document.getElementById('log');
+
+        function log(msg, type = 'info') {
+            const div = document.createElement('div');
+            div.className = `log-line log-${type}`;
+            div.textContent = msg;
+            logEl.appendChild(div);
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        document.getElementById('clear-btn').addEventListener('click', () => {
+            const keys = ['routex_users','routex_claims','routex_notifications','routex_audit','routex_sla','routex_dup_logs'];
+            keys.forEach(k => localStorage.removeItem(k));
+            log('All RouteX data cleared from localStorage.', 'warn');
+        });
+
+        document.getElementById('seed-btn').addEventListener('click', () => {
+            logEl.innerHTML = '';
+            log('Starting seed...', 'info');
+
+            const now = Date.now();
+
+            // ─── USERS ───────────────────────────────────────────────────
+            const users = [];
+
+            // Admin
+            users.push({ id: 'admin1', name: 'Admin', email: 'admin@tcs.com', empId: 'A00001', project: 'Admin', role: 'admin', password: 'admin@1234' });
+
+            // Finance (2)
+            const financeUsers = [
+                { id: 'f1', name: 'Finance One', email: 'finance1@tcs.com', empId: 'F00001', project: 'Finance', role: 'finance_approver', password: 'finance@1234' },
+                { id: 'f2', name: 'Finance Two', email: 'finance2@tcs.com', empId: 'F00002', project: 'Finance', role: 'finance_approver', password: 'finance@1234' },
+            ];
+            users.push(...financeUsers);
+
+            // Supervisors (10)
+            const supervisorNames = ['Suresh','Ramya','Kavitha','Deepak','Neha','Arjun','Sunita','Pavan','Meera','Rohit'];
+            const supervisors = [];
+            for (let i = 1; i <= 10; i++) {
+                supervisors.push({ id: `sup${i}`, name: `${supervisorNames[i-1]} Supervisor`, email: `supervisor${i}@tcs.com`, empId: `S${String(i).padStart(5,'0')}`, project: 'IT', role: 'supervisor', password: 'supervisor@1234' });
+            }
+            users.push(...supervisors);
+
+            // MAC Approvers (10)
+            const macNames = ['Anjali','Mohan','Preethi','Vikram','Shreya','Karan','Divya','Nikhil','Pooja','Arun'];
+            const macs = [];
+            for (let i = 1; i <= 10; i++) {
+                const financeTarget = i <= 5 ? 'f1' : 'f2'; // mac1-5 → finance1, mac6-10 → finance2
+                macs.push({ id: `mac${i}`, name: `${macNames[i-1]} MAC`, email: `mac${i}@tcs.com`, empId: `M${String(i).padStart(5,'0')}`, project: 'Finance', role: 'mac_approver', password: 'mac@1234', financeApproverId: financeTarget });
+            }
+            users.push(...macs);
+
+            // Employees (10)
+            const empNames = ['Ramesh','Priya','Ankit','Swati','Vishal','Lakshmi','Rahul','Sneha','Amit','Divyanka'];
+            const employees = [];
+            for (let i = 1; i <= 10; i++) {
+                // Each employee maps to a supervisor: emp1→sup1, emp2→sup2...
+                employees.push({ id: `emp${i}`, name: `${empNames[i-1]} Kumar`, email: `emp${i}@tcs.com`, empId: `E${String(i).padStart(5,'0')}`, project: 'IT', role: 'employee', password: 'emp@1234', supervisorId: `sup${i}`, macApproverId: `mac${i}` });
+            }
+            users.push(...employees);
+
+            localStorage.setItem('routex_users', JSON.stringify(users));
+            log(`✅ Seeded ${users.length} users (1 admin, 2 finance, 10 supervisors, 10 MAC, 10 employees)`, 'ok');
+
+            // ─── CLAIMS ──────────────────────────────────────────────────
+            const modes = ['Cab','Auto','Bus','Train','Metro','Own Vehicle'];
+            const purposes = ['Client meeting','Site visit','Training','Conference','Onboarding','Audit','Project kickoff','Sprint review','Demo','Workshop'];
+            const fromLocs = ['Office - Siruseri','Home - Velachery','Client Office - Guindy','Home - Adyar','Office - OMR','Home - Tambaram'];
+            const toLocs = ['Client Site - Guindy','Office - Siruseri','Client Office - Anna Nagar','Airport - Chennai','Head Office - Mount Road','Training Center - Sholinganallur'];
+
+            const claims = [];
+            const dupLogs = [];
+            let claimIdx = 1;
+
+            for (let eIdx = 1; eIdx <= 10; eIdx++) {
+                const emp = employees[eIdx - 1];
+                const sup = supervisors[eIdx - 1]; // emp1→sup1 ... emp10→sup10
+                const mac = macs[eIdx - 1];        // emp1's claims go mac1, emp2 → mac2 etc.
+                const finance = mac.financeApproverId === 'f1' ? financeUsers[0] : financeUsers[1];
+
+                // Each employee submits 10 claims
+                for (let cIdx = 1; cIdx <= 10; cIdx++) {
+                    const globalIdx = (eIdx - 1) * 10 + cIdx;
+                    const id = `C-${1000 + globalIdx}`;
+                    const daysAgo = Math.floor(Math.random() * 30) + 1;
+                    const submittedAt = new Date(now - 86400000 * daysAgo).toISOString();
+                    const claimDate = new Date(now - 86400000 * (daysAgo + 1)).toISOString().slice(0,10);
+                    const amount = Math.round((Math.random() * 900 + 100) * 100) / 100;
+                    const mode = modes[Math.floor(Math.random() * modes.length)];
+                    const purpose = purposes[Math.floor(Math.random() * purposes.length)];
+                    const from = fromLocs[Math.floor(Math.random() * fromLocs.length)];
+                    const to = toLocs[Math.floor(Math.random() * toLocs.length)];
+                    const billNumber = `BILL-${10000 + globalIdx}`;
+
+                    // Claim status distribution per employee (10 claims):
+                    // 0: Supervisor Review
+                    // 1: Supervisor Review (another pending)
+                    // 2: MAC Review (supervisor approved)
+                    // 3: MAC Review (another)
+                    // 4: Finance Review (mac approved)
+                    // 5: Finance Review (another)
+                    // 6: Approved (fully)
+                    // 7: Approved (another)
+                    // 8: Rejected (at supervisor)
+                    // 9: Duplicate (auto-rejected)
+                    const pattern = cIdx - 1; // 0..9
+
+                    let status, timeline, isDuplicate = false, dupReason = '';
+                    const t0 = { at: submittedAt, by: emp.name, role: 'employee', action: 'Submitted' };
+
+                    if (pattern === 0 || pattern === 1) {
+                        status = 'Supervisor Review';
+                        timeline = [t0];
+                    } else if (pattern === 2 || pattern === 3) {
+                        status = 'MAC Review';
+                        timeline = [
+                            t0,
+                            { at: new Date(now - 86400000 * (daysAgo - 1)).toISOString(), by: sup.name, role: 'supervisor', action: 'Approved', comment: 'Looks good.' },
+                        ];
+                    } else if (pattern === 4 || pattern === 5) {
+                        status = 'Finance Review';
+                        timeline = [
+                            t0,
+                            { at: new Date(now - 86400000 * (daysAgo - 1)).toISOString(), by: sup.name, role: 'supervisor', action: 'Approved', comment: 'Approved at supervisor level.' },
+                            { at: new Date(now - 86400000 * (daysAgo - 2)).toISOString(), by: mac.name, role: 'mac_approver', action: 'Approved', comment: 'MAC verified.' },
+                        ];
+                    } else if (pattern === 6 || pattern === 7) {
+                        status = 'Approved';
+                        timeline = [
+                            t0,
+                            { at: new Date(now - 86400000 * (daysAgo - 1)).toISOString(), by: sup.name, role: 'supervisor', action: 'Approved', comment: 'Approved.' },
+                            { at: new Date(now - 86400000 * (daysAgo - 2)).toISOString(), by: mac.name, role: 'mac_approver', action: 'Approved', comment: 'Verified.' },
+                            { at: new Date(now - 86400000 * (daysAgo - 3)).toISOString(), by: finance.name, role: 'finance_approver', action: 'Approved', comment: 'Payment approved.' },
+                        ];
+                    } else if (pattern === 8) {
+                        status = 'Rejected';
+                        timeline = [
+                            t0,
+                            { at: new Date(now - 86400000 * (daysAgo - 1)).toISOString(), by: sup.name, role: 'supervisor', action: 'Rejected', comment: 'Bill not valid.' },
+                        ];
+                    } else if (pattern === 9) {
+                        // Duplicate claim (same employee, same date, same amount as cIdx=0 claim)
+                        // Use same bill number to trigger duplicate
+                        isDuplicate = true;
+                        dupReason = `Bill number already used in C-${1000 + (eIdx-1)*10 + 1}`;
+                        status = 'Rejected';
+                        timeline = [
+                            t0,
+                            { at: submittedAt, by: 'System', role: 'system', action: 'Auto-Rejected', comment: dupReason },
+                        ];
+                    }
+
+                    const claim = {
+                        id,
+                        employeeId: emp.id,
+                        employeeName: emp.name,
+                        date: claimDate,
+                        fromLocation: from,
+                        toLocation: to,
+                        billNumber: isDuplicate ? `BILL-${10000 + (eIdx-1)*10 + 1}` : billNumber,
+                        amount: isDuplicate ? Math.round((Math.random() * 900 + 100) * 100) / 100 : amount,
+                        mode,
+                        purpose,
+                        status,
+                        submittedAt,
+                        slaDueAt: ['Supervisor Review','MAC Review','Finance Review'].includes(status) ? new Date(now + 86400000).toISOString() : null,
+                        attachments: [],
+                        duplicateFlag: isDuplicate,
+                        duplicateReason: dupReason,
+                        assignedTo: pattern <= 1 ? sup.id : undefined,
+                        timeline,
+                    };
+
+                    claims.push(claim);
+
+                    if (isDuplicate) {
+                        dupLogs.push({ id: `D-${now}-${globalIdx}`, claimId: id, at: submittedAt, reason: dupReason, employee: emp.name });
+                    }
+
+                    claimIdx++;
+                }
+                log(`✅ Created 10 claims for ${emp.name} (emp${eIdx}) → sup${eIdx} → mac${eIdx} → ${finance.email}`, 'ok');
+            }
+
+            localStorage.setItem('routex_claims', JSON.stringify(claims));
+            localStorage.setItem('routex_dup_logs', JSON.stringify(dupLogs));
+
+            log(``, 'info');
+            log(`📊 Summary:`, 'info');
+            const byStatus = claims.reduce((acc,c)=>{ acc[c.status]=(acc[c.status]||0)+1; return acc; }, {});
+            Object.entries(byStatus).forEach(([s,n]) => log(`   ${s}: ${n}`, 'info'));
+            log(`   Duplicate logs: ${dupLogs.length}`, 'warn');
+            log(``, 'info');
+            log(`🎉 Seed complete! ${claims.length} claims written to localStorage.`, 'ok');
+            log(``, 'info');
+            log(`Login credentials:`, 'info');
+            log(`  Employees: emp1@tcs.com to emp10@tcs.com / emp@1234`, 'ok');
+            log(`  Supervisors: supervisor1@tcs.com to supervisor10@tcs.com / supervisor@1234`, 'ok');
+            log(`  MAC: mac1@tcs.com to mac10@tcs.com / mac@1234`, 'ok');
+            log(`  Finance: finance1@tcs.com, finance2@tcs.com / finance@1234`, 'ok');
+            log(`  Admin: admin@tcs.com / admin@1234`, 'ok');
+
+            document.getElementById('go-btn-wrap').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
